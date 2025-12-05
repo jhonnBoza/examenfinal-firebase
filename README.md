@@ -137,7 +137,7 @@ Para más detalles sobre la configuración de Firebase, consulta `INSTRUCCIONES_
 
 ## 👨‍💻 Autor
 
-Proyecto desarrollado como examen final.
+Jhon Boza.
 
 ## 📄 Licencia
 
