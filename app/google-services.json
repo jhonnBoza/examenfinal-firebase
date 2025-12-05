@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "297731263332",
+    "project_id": "healthy-hearth-479211-e2",
+    "storage_bucket": "healthy-hearth-479211-e2.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:297731263332:android:de2b36d9842d0332fe4871",
+        "android_client_info": {
+          "package_name": "edu.pe.tecsup.productmanager"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDzTcMZVJS0Zx8C6w2dP2DRbBlznvtsUdA"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

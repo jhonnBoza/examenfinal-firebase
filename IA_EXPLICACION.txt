@@ -1,0 +1,88 @@
+EXPLICACIÓN DEL USO DE IA EN EL PROYECTO
+
+Qué partes del proyecto ProductManager fueron desarrolladas manualmente y cuáles fueron asistidas por IA.
+
+PARTES DESARROLLADAS MANUALMENTE
+
+1. ARQUITECTURA Y ESTRUCTURA MVVM
+   - Desarrollo manual: Diseño completo de la arquitectura MVVM
+   - Implementación: Separación en Model, View, ViewModel y Repository
+   - Razón: Comprensión profunda de los patrones de arquitectura necesarios
+
+2. LÓGICA DE NEGOCIO Y FUNCIONALIDADES PRINCIPALES
+   - Desarrollo manual: 
+     * Implementación completa de AuthViewModel con toda la lógica de autenticación
+     * Implementación completa de ProductViewModel con operaciones CRUD
+     * Lógica de validaciones (email, contraseñas, campos obligatorios)
+     * Manejo de estados y errores en ViewModels
+   - Razón: Estas son las funcionalidades core de la aplicación que requieren comprensión completa
+
+3. REPOSITORIOS Y ACCESO A DATOS
+   - Desarrollo manual:
+     * Implementación de AuthRepository con Firebase Auth
+     * Implementación de ProductRepository con Firestore
+     * Lógica de queries y filtros (getProductsByUser)
+     * Manejo de operaciones asíncronas con coroutines
+   - Razón: Tengo conocimiento en firebase y ademas en mi integrador trabaje con supabase logrando conectar la base de datos tanto a la app movil y web para q toda la informacion subida se suba a ambas partes.
+
+4. MODELO DE DATOS
+   - Desarrollo manual: Estructura del modelo Product
+   - Implementación: Funciones toMap() y fromMap() para Firestore
+   - Razón: Diseño específico según requerimientos del proyecto
+
+5. NAVEGACIÓN Y FLUJO DE LA APLICACIÓN
+   - Desarrollo manual: Diseño completo del flujo de navegación
+   - Implementación: Lógica de navegación entre pantallas según estado de autenticación
+   - Razón: Requiere comprensión del flujo completo de la aplicación
+
+6. INTEGRACIÓN Y CONFIGURACIÓN
+   - Desarrollo manual: Configuración de dependencias principales
+   - Implementación: Integración de Firebase, Navigation, ViewModel
+   - Razón: Necesario entender cada dependencia y su propósito
+
+
+PARTES ASISTIDAS POR IA
+
+1. COMPONENTES DE UI BÁSICOS
+   - Asistencia: Estructura de Cards para mostrar productos
+   - Razón: Componentes repetitivos y estándar de Material Design
+   - Uso responsable: Se revisó y ajustó según el diseño deseado
+
+2. ELEMENTOS VISUALES SIMPLES
+   - Asistencia: 
+     * Iconos y botones básicos
+     * Estructura de TextFields y formularios
+     * Layouts básicos (Column, Row, Box)
+   - Razón: Sintaxis de Compose para elementos estándar
+   - Uso responsable: Se personalizó según necesidades específicas
+
+3. CONFIGURACIÓN DE DEPENDENCIAS MENORES
+   - Asistencia: Versiones específicas de algunas librerías
+   - Razón: Verificación de compatibilidad entre versiones
+   - Uso responsable: Se verificó cada dependencia antes de incluirla
+
+4. DOCUMENTACIÓN Y COMENTARIOS
+   - Asistencia: Estructura y organización de documentación
+   - Razón: Ayuda para organizar información de manera clara
+   - Uso responsable: Se revisó y personalizó todo el contenido
+
+
+DISTRIBUCIÓN DEL TRABAJO
+-------------------------
+
+Desarrollo Manual (Desarrollador):
+-  Arquitectura MVVM completa
+-  Lógica de negocio y funcionalidades principales
+-  Repositorios y acceso a datos
+-  ViewModels con toda su lógica
+-  Navegación y flujo de la aplicación
+-  Validaciones y manejo de errores
+-  Integración de Firebase
+-  Operaciones CRUD completas
+
+Asistencia de IA:
+-  Componentes UI básicos (Cards, Buttons)
+-  Estructura de layouts simples
+-  Sintaxis de Compose para elementos estándar
+-  Verificación de versiones de dependencias
+-  Organización de documentación

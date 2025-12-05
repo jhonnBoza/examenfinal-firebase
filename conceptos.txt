@@ -1,0 +1,162 @@
+CONCEPTOS TÉCNICOS - ProductManager
+=====================================
+
+1. MVVM (Model-View-ViewModel)
+--------------------------------
+MVVM es un patrón de arquitectura que separa la lógica de negocio de la interfaz de usuario.
+
+- MODEL: Representa los datos y la lógica de negocio. En este proyecto:
+  * Product.kt: Modelo de datos que representa un producto
+  * AuthRepository.kt y ProductRepository.kt: Manejan el acceso a datos (Firebase)
+
+- VIEW: La interfaz de usuario. En este proyecto:
+  * LoginScreen.kt, RegisterScreen.kt, ProductListScreen.kt, ProductFormScreen.kt
+  * Son composables de Jetpack Compose que muestran la UI
+
+- VIEWMODEL: Actúa como intermediario entre View y Model. En este proyecto:
+  * AuthViewModel.kt: Maneja la lógica de autenticación
+  * ProductViewModel.kt: Maneja la lógica de productos
+  * Expone StateFlow para que la View observe cambios de estado
+
+Ventajas de MVVM:
+- Separación de responsabilidades
+- Facilita testing
+- La View no conoce directamente el Model
+- Reutilización de ViewModels
+
+
+2. Firebase Authentication
+---------------------------
+Firebase Auth permite autenticar usuarios de forma segura.
+
+Características utilizadas:
+- Autenticación por email y contraseña
+- Creación de usuarios (signUp)
+- Inicio de sesión (signIn)
+- Cierre de sesión (signOut)
+- Verificación del estado de autenticación
+
+Flujo en la aplicación:
+1. Usuario ingresa email y contraseña
+2. AuthViewModel llama a AuthRepository
+3. AuthRepository usa FirebaseAuth para autenticar
+4. Si es exitoso, se actualiza el estado y navega a la lista de productos
+5. Si falla, se muestra un mensaje de error
+
+Implementación:
+- AuthRepository encapsula FirebaseAuth
+- Usa coroutines (suspend functions) para operaciones asíncronas
+- Retorna Result<T> para manejo de errores
+
+
+3. Firestore (Cloud Firestore)
+-------------------------------
+Firestore es una base de datos NoSQL en tiempo real de Firebase.
+
+Estructura de datos:
+- Colecciones: "products"
+- Documentos: Cada producto es un documento
+- Campos: name, price, stock, category, userId
+
+Operaciones CRUD implementadas:
+- CREATE: addProduct() - Agrega un nuevo documento
+- READ: getProductsByUser() - Lee productos en tiempo real usando Flow
+- UPDATE: updateProduct() - Actualiza un documento existente
+- DELETE: deleteProduct() - Elimina un documento
+
+Características:
+- Sincronización en tiempo real: Los cambios se reflejan automáticamente
+- Queries: Filtrado por userId para mostrar solo productos del usuario actual
+- Escalable: Maneja grandes volúmenes de datos
+- Offline: Soporta modo offline (configuración adicional requerida)
+
+Implementación:
+- ProductRepository encapsula FirebaseFirestore
+- Usa Flow para streams reactivos de datos
+- ListenerRegistration para escuchar cambios en tiempo real
+
+
+4. Jetpack Compose
+------------------
+Jetpack Compose es el toolkit moderno de Android para construir UIs declarativas.
+
+Conceptos clave:
+- Composable: Funciones anotadas con @Composable que describen la UI
+- State: Estado observable que causa recomposición cuando cambia
+- Recomposition: Proceso de actualizar la UI cuando cambia el estado
+
+Componentes utilizados:
+- Scaffold: Estructura básica con AppBar, FAB, etc.
+- LazyColumn: Lista eficiente de elementos
+- Card: Tarjetas para mostrar productos
+- OutlinedTextField: Campos de texto con borde
+- Button, TextButton: Botones de acción
+- TopAppBar: Barra superior de la aplicación
+
+Navegación:
+- Navigation Compose para navegar entre pantallas
+- NavController para controlar la navegación
+- NavHost para definir el grafo de navegación
+
+State Management:
+- StateFlow en ViewModels para estado observable
+- collectAsState() para observar el estado en Composable
+- remember para mantener estado local en Composable
+
+
+5. CRUD (Create, Read, Update, Delete)
+---------------------------------------
+CRUD son las operaciones básicas de persistencia de datos.
+
+CREATE (Crear):
+- Función: addProduct() en ProductRepository
+- UI: ProductFormScreen con formulario vacío
+- Flujo: Usuario llena formulario → ViewModel valida → Repository guarda en Firestore
+
+READ (Leer):
+- Función: getProductsByUser() en ProductRepository
+- UI: ProductListScreen muestra lista en tiempo real
+- Flujo: Repository escucha cambios → Flow emite lista → ViewModel actualiza estado → UI se actualiza
+
+UPDATE (Actualizar):
+- Función: updateProduct() en ProductRepository
+- UI: ProductFormScreen con datos prellenados
+- Flujo: Usuario edita → ViewModel valida → Repository actualiza documento en Firestore
+
+DELETE (Eliminar):
+- Función: deleteProduct() en ProductRepository
+- UI: Botón eliminar en cada item de la lista
+- Flujo: Usuario presiona eliminar → ViewModel llama Repository → Documento se elimina de Firestore
+
+Validaciones implementadas:
+- Nombre es obligatorio
+- Precio y stock deben ser números válidos
+- Email y contraseña no pueden estar vacíos
+- Contraseñas deben coincidir en registro
+
+
+ARQUITECTURA DEL PROYECTO
+==========================
+
+Estructura de carpetas:
+- data/
+  - model/ : Modelos de datos (Product)
+  - repository/ : Repositorios (AuthRepository, ProductRepository)
+- ui/
+  - screens/ : Pantallas Composable
+  - viewmodel/ : ViewModels y Factories
+- navigation/ : Configuración de navegación
+
+Flujo de datos:
+1. Usuario interactúa con la UI (View)
+2. View llama a funciones del ViewModel
+3. ViewModel llama a Repository
+4. Repository interactúa con Firebase
+5. Cambios se propagan de vuelta: Firebase → Repository → ViewModel → View
+
+Beneficios de esta arquitectura:
+- Código organizado y mantenible
+- Fácil de testear cada capa por separado
+- Escalable para agregar nuevas funcionalidades
+- Separación clara de responsabilidades
+
